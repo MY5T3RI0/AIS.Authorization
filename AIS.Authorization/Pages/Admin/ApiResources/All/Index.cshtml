@@ -1,0 +1,40 @@
+﻿@page
+@model AIS.Authorization.Pages.Admin.ApiResources.All.Index
+
+<h1>Управление api ресурсами</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Display Name</th>
+            <th>Scopes</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var apiResource in Model.View.ApiResources)
+        {
+            <tr>
+                <td>@apiResource.Name</td>
+                <td>@apiResource.DisplayName</td>
+                <td>@string.Join(", ", apiResource.Scopes)</td>
+                <td>
+                    <div class="btn-group" role="group">
+                        <form method="post" asp-page-handler="Edit" asp-route-apiResourceName="@apiResource.Name">
+                            <button type="submit" class="btn btn-warning" title="Изменить">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </form>
+                        <form method="post" asp-page-handler="Delete" asp-route-apiResourceName="@apiResource.Name" onsubmit="return confirm('Вы уверены, что хотите удалить этот api ресурс?');">
+                            <button type="submit" class="btn btn-danger" title="Удалить">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-page="/admin/apiResources/Create/Index" class="btn btn-primary">Создать новый api ресурс</a>

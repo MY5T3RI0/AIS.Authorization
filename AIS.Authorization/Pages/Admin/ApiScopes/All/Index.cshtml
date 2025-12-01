@@ -1,0 +1,30 @@
+﻿@page
+@model AIS.Authorization.Pages.Admin.ApiScopes.All.Index
+
+<h1>Управление api областями</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var apiScope in Model.View.ApiScopes)
+        {
+            <tr>
+                <td>@apiScope.Name</td>
+                <td>
+                    <form method="post" asp-page-handler="Delete" asp-route-apiScopeName="@apiScope.Name" onsubmit="return confirm('Вы уверены, что хотите удалить эту api область?');">
+                        <button type="submit" class="btn btn-danger" title="Удалить">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-page="/admin/apiScopes/Create/Index" class="btn btn-primary">Создать новую api область</a>

@@ -1,0 +1,19 @@
+﻿dotnet ef migrations add Initial -c ApplicationDbContext -o Data/ApplicationDb
+dotnet ef database update -c ApplicationDbContext
+
+dotnet ef migrations add InitialPersistedGrantDbMigration -c PersistedGrantDbContext -o Data/PersistedGrantDb
+dotnet ef database update -c PersistedGrantDbContext
+
+dotnet ef migrations add InitialConfigurationDbMigration -c ConfigurationDbContext -o Data//ConfigurationDb
+dotnet ef database update -c ConfigurationDbContext
+
+--------------------------------------------------------------------------------------------------------------
+
+Add-Migration Initial -Context ApplicationDbContext -OutputDir Data/ApplicationDb
+Update-Database -Context ApplicationDbContext
+
+Add-Migration PersistedGrantDbMigration -Context PersistedGrantDbContext -OutputDir Data/PersistedGrantDb
+Update-Database -Context PersistedGrantDbContext
+
+Add-Migration ConfigurationDbMigration -Context ConfigurationDbContext -OutputDir Data/ConfigurationDb
+Update-Database -Context ConfigurationDbContext

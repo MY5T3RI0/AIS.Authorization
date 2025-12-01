@@ -1,0 +1,62 @@
+﻿@page
+@model AIS.Authorization.Pages.Index
+
+<div class="welcome-page">
+    <h1>
+        <img src="~/duende-logo.svg" class="logo">
+        Welcome to Duende IdentityServer
+        <small class="text-muted">(version @Model.Version)</small>
+    </h1>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Claims</h5>
+                        <p class="card-text">Посмотрите на утверждения для вашей текущей сессии.</p>
+                        <a href="~/diagnostics" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Stored Grants</h5>
+                        <p class="card-text">Управляйте вашими сохраненными грантами.</p>
+                        <a href="~/grants" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Server Side Sessions</h5>
+                        <p class="card-text">Просмотрите сессии на стороне сервера.</p>
+                        <a href="~/serversidesessions" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Pending CIBA Requests</h5>
+                        <p class="card-text">Просмотрите ваши ожидающие запросы на вход через CIBA.</p>
+                        <a href="~/ciba/all" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if(Model.License != null)
+    {
+        <h2>License</h2>
+        <dl>
+            <dt>Serial Number</dt>
+            <dd>@Model.License.SerialNumber</dd>
+            <dt>Expiration</dt>
+            <dd>@Model.License.Expiration!.Value.ToLongDateString()</dd>
+        </dl>
+    }
+</div>

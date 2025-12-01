@@ -1,0 +1,45 @@
+﻿@page
+@model AIS.Authorization.Pages.Admin.IdentityResources.All.Index
+
+<h1>Управление idenity ресурсами</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var identityResource in Model.View.IdentityResources)
+        {
+            <tr>
+                <td>@identityResource.Name</td>
+                <td>
+                    <form method="post" asp-page-handler="Delete" asp-route-identityResourceName="@identityResource.Name" onsubmit="return confirm('Вы уверены, что хотите удалить этот identity ресурс?');">
+                        <button type="submit" class="btn btn-danger" title="Удалить">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<form method="post" asp-page-handler="Create">
+    <div class="form-row">
+        <div class="col-2">
+            <select asp-for="Input.IdentityResource" class="form-control mr-2" required>
+                <option value="">-- Выберите --</option>
+                @foreach (var resource in Model.View.StandardIdentityResources)
+                {
+                    <option value="@resource.Name">@resource.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col">
+            <button type="submit" title="Добавить" class="btn btn-primary">Добавить</button>
+        </div>
+    </div>
+</form>

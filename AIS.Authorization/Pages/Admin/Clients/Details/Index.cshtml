@@ -1,0 +1,65 @@
+﻿@page
+@model AIS.Authorization.Pages.Admin.Clients.Details.Index
+
+<h2>Информация о клиенте</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Параметр</th>
+            <th>Значение</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Client ID</td>
+            <td>@Model.View.ClientId</td>
+        </tr>
+        <tr>
+            <td>Allowed Grant Types</td>
+            <td>@Model.View.AllowedGrantTypes</td>
+        </tr>
+        <tr>
+            <td>Allowed Scopes</td>
+            <td>@Model.View.AllowedScopes</td>
+        </tr>
+        <tr>
+            <td>Access Token Lifetime</td>
+            <td>@Model.View.AccessTokenLifeTime</td>
+        </tr>
+        <tr>
+            <td>Client Secrets</td>
+            <td>@Model.View.ClientSecrets</td>
+        </tr>
+        <tr>
+            <td>Redirect URIs</td>
+            <td>@Model.View.RedirectUris</td>
+        </tr>
+        <tr>
+            <td>Post Logout URIs</td>
+            <td>@Model.View.PostLogoutUris</td>
+        </tr>
+        <tr>
+            <td>Allowed CORS Origins</td>
+            <td>@Model.View.AllowedCorsOrigins</td>
+        </tr>
+        <tr>
+            <td>Allow Offline Access</td>
+            <td>@Model.View.AllowOfflineAccess</td>
+        </tr>
+        <tr>
+            <td>Require Client Secret</td>
+            <td>@Model.View.RequireClientSecret</td>
+        </tr>
+        <tr>
+            <td>Require Consent</td>
+            <td>@Model.View.RequireConsent</td>
+        </tr>
+        <tr>
+            <td>Require PKCE</td>
+            <td>@Model.View.RequirePkce</td>
+        </tr>
+    </tbody>
+</table>
+
+<a asp-page="/admin/clients/All/Index" class="btn btn-primary">Назад</a>

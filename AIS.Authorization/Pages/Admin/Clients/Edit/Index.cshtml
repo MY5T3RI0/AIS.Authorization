@@ -1,0 +1,72 @@
+﻿@page
+@model AIS.Authorization.Pages.Admin.Clients.Edit.Index
+
+<partial name="_ValidationSummary" />
+
+<form asp-page="Admin/Clients/Edit">
+    <input asp-for="Input.ClientSecrets" class="form-control" type="hidden" />
+
+    <div class="form-group">
+        <label asp-for="Input.ClientId" class="control-label"></label>
+        <input readonly asp-for="Input.ClientId" class="form-control" />
+        <span asp-validation-for="Input.ClientId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Input.AccessTokenLifeTime" class="control-label"></label>
+        <input asp-for="Input.AccessTokenLifeTime" class="form-control" type="number" />
+        <span asp-validation-for="Input.AccessTokenLifeTime" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Allowed Grant Types</label>
+        <input asp-for="Input.AllowedGrantTypes" class="form-control" />
+        <span asp-validation-for="Input.AllowedGrantTypes" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Allowed Scopes</label>
+        <input asp-for="Input.AllowedScopes" class="form-control" />
+        <span asp-validation-for="Input.AllowedScopes" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Redirect URIs</label>
+        <input asp-for="Input.RedirectUris" class="form-control" />
+        <span asp-validation-for="Input.RedirectUris" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Post Logout URIs</label>
+        <input asp-for="Input.PostLogoutUris" class="form-control" />
+        <span asp-validation-for="Input.PostLogoutUris" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Allowed CORS Origins</label>
+        <input asp-for="Input.AllowedCorsOrigins" class="form-control" />
+        <span asp-validation-for="Input.AllowedCorsOrigins" class="text-danger"></span>
+    </div>
+
+    <div class="form-check">
+        <input asp-for="Input.AllowOfflineAccess" class="form-check-input" type="checkbox" />
+        <label asp-for="Input.AllowOfflineAccess" class="form-check-label">Разрешить оффлайн доступ</label>
+    </div>
+
+    <div class="form-check">
+        <input asp-for="Input.RequireClientSecret" class="form-check-input" type="checkbox" />
+        <label asp-for="Input.RequireClientSecret" class="form-check-label">Требовать Client Secret</label>
+    </div>
+
+    <div class="form-check">
+        <input asp-for="Input.RequireConsent" class="form-check-input" type="checkbox" />
+        <label asp-for="Input.RequireConsent" class="form-check-label">Требовать согласие</label>
+    </div>
+
+    <div class="form-check">
+        <input asp-for="Input.RequirePkce" class="form-check-input" type="checkbox" />
+        <label asp-for="Input.RequirePkce" class="form-check-label">Требовать PKCE</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+</form>
